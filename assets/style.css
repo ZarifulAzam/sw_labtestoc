@@ -1,0 +1,545 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+}
+
+.nav-logo h2 {
+    color: #2563eb;
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    font-weight: 600;
+}
+
+.nav-menu {
+    display: flex;
+    gap: clamp(15px, 3vw, 30px);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #2563eb;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.hamburger span {
+    width: 20px;
+    height: 2px;
+    background: #333;
+    margin: 2px 0;
+    transition: 0.3s;
+    border-radius: 1px;
+}
+
+/* Buttons */
+.btn {
+    padding: clamp(8px, 2vw, 12px) clamp(12px, 3vw, 24px);
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: #2563eb;
+    border: 2px solid #2563eb;
+}
+
+.btn-outline:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-large {
+    padding: clamp(12px, 3vw, 16px) clamp(20px, 4vw, 32px);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.active-page {
+    background: #2563eb !important;
+    color: white !important;
+    cursor: default;
+}
+
+main {
+    padding-top: 60px;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #1e40af 0%, #3730a3 100%);
+    color: white;
+    padding: clamp(60px, 15vw, 120px) 0;
+    text-align: center;
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    width: 100%;
+}
+
+.hero-section h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    margin-bottom: clamp(15px, 3vw, 20px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hero-section p {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    margin-bottom: clamp(30px, 5vw, 40px);
+    opacity: 0.9;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+.footer-bottom {
+    background: #1e293b;
+    text-align: center;
+    padding: clamp(15px, 3vw, 20px);
+    color: #94a3b8;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+}
+
+/* Auth Styles */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    padding: clamp(15px, 4vw, 20px);
+}
+
+.auth-box {
+    background: white;
+    padding: clamp(25px, 5vw, 40px);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.auth-box h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    margin-bottom: 8px;
+    color: #1e293b;
+    text-align: center;
+}
+
+.auth-box p {
+    color: #64748b;
+    text-align: center;
+    margin-bottom: clamp(20px, 4vw, 30px);
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.form-group {
+    margin-bottom: clamp(15px, 3vw, 20px);
+    position: relative;
+}
+
+.form-group input {
+    width: 100%;
+    padding: clamp(12px, 3vw, 15px);
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #666;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    user-select: none;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: clamp(20px, 4vw, 25px);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
+    color: #64748b;
+    cursor: pointer;
+}
+
+.checkbox-container input {
+    margin-right: 8px;
+    width: auto;
+}
+
+.forgot-password {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: clamp(15px, 3vw, 20px);
+    padding-top: clamp(15px, 3vw, 20px);
+    border-top: 1px solid #e2e8f0;
+}
+
+.auth-footer a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Dashboard */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.dashboard-sidebar {
+    width: clamp(250px, 25vw, 280px);
+    background: #1e293b;
+    color: white;
+    padding: clamp(20px, 4vw, 30px) 0;
+    flex-shrink: 0;
+}
+
+.user-profile {
+    padding: 0 clamp(20px, 4vw, 30px) clamp(20px, 4vw, 30px);
+    border-bottom: 1px solid #334155;
+    margin-bottom: clamp(20px, 4vw, 30px);
+}
+
+.user-avatar {
+    width: clamp(50px, 8vw, 60px);
+    height: clamp(50px, 8vw, 60px);
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.user-info h3 {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    margin-bottom: 5px;
+}
+
+.user-info p {
+    color: #94a3b8;
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
+    word-break: break-all;
+}
+
+.sidebar-nav {
+    padding: 0 clamp(10px, 2vw, 15px);
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: clamp(12px, 3vw, 15px);
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    transition: all 0.3s ease;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: #334155;
+    color: white;
+}
+
+.sidebar-icon {
+    margin-right: 12px;
+    font-size: clamp(1rem, 2vw, 1.1rem);
+}
+
+.dashboard-main {
+    flex: 1;
+    padding: clamp(20px, 4vw, 40px);
+    background: #f8fafc;
+    overflow-y: auto;
+    min-width: 0;
+}
+
+.dashboard-content {
+    max-width: 800px;
+}
+
+.dashboard-header h1 {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #64748b;
+    margin-bottom: clamp(30px, 5vw, 40px);
+    font-size: clamp(1rem, 2vw, 1.1rem);
+}
+
+.content-card {
+    background: white;
+    padding: clamp(20px, 4vw, 30px);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.content-card h3 {
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    margin-bottom: 15px;
+    color: #1e293b;
+}
+
+.content-card p {
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    line-height: 1.7;
+    color: #64748b;
+}
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        gap: 15px;
+    }
+    
+    .nav-menu.active {
+        display: flex;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-container {
+        height: 60px;
+        padding: 0 15px;
+    }
+    
+    .dashboard-container {
+        flex-direction: column;
+    }
+    
+    .dashboard-sidebar {
+        width: 100%;
+        order: 2;
+        padding: 15px 0;
+    }
+    
+    .user-profile {
+        padding: 0 15px 15px;
+        margin-bottom: 15px;
+    }
+    
+    .sidebar-nav {
+        padding: 0 10px;
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+    }
+    
+    .sidebar-link {
+        white-space: nowrap;
+        margin-bottom: 0;
+        min-width: 120px;
+        justify-content: center;
+    }
+    
+    .dashboard-main {
+        order: 1;
+        padding: 15px;
+    }
+    
+    .nav-buttons {
+        gap: 8px;
+    }
+    
+    .btn {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-box {
+        padding: 20px 15px;
+        margin: 10px;
+        max-width: none;
+    }
+    
+    .nav-container {
+        padding: 0 10px;
+    }
+    
+    .container {
+        padding: 0 10px;
+    }
+    
+    .hero-section {
+        padding: 40px 0;
+        min-height: calc(100vh - 60px);
+    }
+    
+    .dashboard-main {
+        padding: 10px;
+    }
+    
+    .user-profile {
+        padding: 0 10px 15px;
+    }
+    
+    .sidebar-nav {
+        padding: 0 5px;
+    }
+    
+    .btn {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .auth-box {
+        padding: 15px 10px;
+    }
+    
+    .form-group input {
+        padding: 10px;
+    }
+    
+    .nav-logo h2 {
+        font-size: 1.2rem;
+    }
+    
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+    
+    .dashboard-header h1 {
+        font-size: 1.6rem;
+    }
+}
